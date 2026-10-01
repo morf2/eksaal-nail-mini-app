@@ -1,3 +1,4 @@
+import { Markup } from 'telegraf'
 import type { Context } from 'telegraf'
 import { registerSubscriber } from '../api/registerSubscriber'
 
@@ -16,7 +17,13 @@ export async function handleStart(ctx: Context): Promise<void> {
 
   try {
     await registerSubscriber({ chatId: String(chatId), username, role })
-    await ctx.reply('Добро пожаловать в EKSAAL NAIL! Вы подписаны на уведомления о записи.')
+    const webAppUrl = process.env.WEB_APP_URL ?? 'https://eksaal-nail.netlify.app'
+    await ctx.reply(
+      role === 'MASTER'
+        ? 'EKSAAL NAIL · кабинет мастера подключён. Новые заявки будут приходить сюда.'
+        : 'Добро пожаловать в EKSAAL NAIL. Выберите услугу и удобное время в приложении.',
+      Markup.inlineKeyboard([Markup.button.webApp('Открыть запись', webAppUrl)]),
+    )
   } catch (error) {
     console.error('[bot] failed to register subscriber:', error)
     await ctx.reply('Не удалось завершить регистрацию — попробуйте ещё раз чуть позже.')

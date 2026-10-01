@@ -62,26 +62,28 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="px-4 pb-28 pt-[calc(env(safe-area-inset-top)+1.5rem)]">
-      <h1 className="mb-6 font-heading text-2xl text-heading">Профиль</h1>
+    <div className="px-5 pb-32 pt-[calc(env(safe-area-inset-top)+2rem)] lg:px-8">
+      <p className="mb-3 font-body text-[10px] uppercase tracking-[0.28em] text-accent">Личный кабинет</p>
+      <h1 className="mb-7 font-heading text-4xl leading-none text-heading">Профиль</h1>
 
-      <section className="mb-8 rounded-2xl border border-white/10 bg-surface p-5">
+      <section className="relative mb-10 overflow-hidden rounded-[2rem] border border-[#9b6577]/15 bg-gradient-to-br from-[#f2dbe0] to-[#ecd0d7] p-6 shadow-[0_18px_50px_rgba(103,66,78,0.11)]">
+        <span className="pointer-events-none absolute -right-3 -top-9 font-heading text-[8rem] leading-none text-white/30">e</span>
         <div className="mb-4 flex items-center gap-4">
           {telegramUser.photoUrl ? (
             <img src={telegramUser.photoUrl} alt="" className="h-14 w-14 rounded-full object-cover" />
           ) : (
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-accent/40 font-heading text-xl text-heading">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#80505f]/20 bg-white/45 font-heading text-2xl text-heading shadow-sm">
               {name.charAt(0).toUpperCase()}
             </div>
           )}
 
           {!isEditing ? (
             <div className="min-w-0 flex-1">
-              <p className="truncate font-heading text-lg text-heading">{name}</p>
+              <p className="truncate font-heading text-xl text-heading">{name}</p>
               {telegramUser.telegramUsername && (
-                <p className="font-body text-sm text-text/60">{telegramUser.telegramUsername}</p>
+                <p className="font-body text-sm text-secondary">{telegramUser.telegramUsername}</p>
               )}
-              <p className="font-body text-sm text-text/60">
+              <p className="font-body text-sm text-secondary">
                 {phoneDigits ? formatRussianPhone(phoneDigits) : 'Телефон не указан'}
               </p>
             </div>
@@ -94,7 +96,7 @@ export default function ProfilePage() {
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={startEditing}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-text/60"
+              className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#80505f]/15 bg-white/35 text-heading"
               aria-label="Редактировать"
             >
               <Pencil size={14} strokeWidth={1.5} />
@@ -112,17 +114,17 @@ export default function ProfilePage() {
               className="flex flex-col gap-3 overflow-hidden"
             >
               <div>
-                <p className="mb-2 font-body text-xs text-text/50">Имя</p>
+                <p className="mb-2 font-body text-xs text-secondary">Имя</p>
                 <input
                   type="text"
                   value={nameDraft}
                   onChange={(event) => setNameDraft(event.target.value)}
-                  className="w-full rounded-2xl border border-white/10 bg-background px-4 py-3 font-body text-sm text-text focus:border-accent focus:outline-none"
+                  className="w-full rounded-2xl border border-[#80505f]/15 bg-white/55 px-4 py-3 font-body text-sm text-text focus:border-accent focus:outline-none"
                 />
               </div>
 
               <div>
-                <p className="mb-2 font-body text-xs text-text/50">Телефон</p>
+                <p className="mb-2 font-body text-xs text-secondary">Телефон</p>
                 <PhoneInput value={phoneDraft} onChange={setPhoneDraft} />
               </div>
 
@@ -131,7 +133,7 @@ export default function ProfilePage() {
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={saveEditing}
-                  className="flex-1 rounded-full bg-accent px-4 py-3 font-body text-xs font-medium uppercase tracking-[0.1em] text-background"
+                  className="flex-1 rounded-full bg-heading px-4 py-3 font-body text-xs font-medium uppercase tracking-[0.1em] text-white"
                 >
                   Сохранить
                 </motion.button>
@@ -139,7 +141,7 @@ export default function ProfilePage() {
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setEditing(false)}
-                  className="flex-1 rounded-full border border-white/15 px-4 py-3 font-body text-xs text-text/60"
+                  className="flex-1 rounded-full border border-[#80505f]/20 px-4 py-3 font-body text-xs text-secondary"
                 >
                   Отмена
                 </motion.button>
@@ -150,11 +152,14 @@ export default function ProfilePage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 font-body text-xs uppercase tracking-[0.15em] text-text/40">
+        <h2 className="mb-4 font-body text-xs uppercase tracking-[0.2em] text-secondary">
           Мои записи
         </h2>
         {activeBookings.length === 0 ? (
-          <p className="font-body text-sm text-text/40">Активных записей нет.</p>
+          <div className="rounded-[1.6rem] border border-dashed border-[#9b6577]/25 bg-white/35 px-5 py-7 text-center">
+            <p className="font-heading text-lg text-heading">Пока без записей</p>
+            <p className="mt-1 font-body text-xs text-secondary">Выберите услугу и удобное время.</p>
+          </div>
         ) : (
           <div className="flex flex-col gap-3">
             <AnimatePresence initial={false}>
@@ -171,11 +176,11 @@ export default function ProfilePage() {
       </section>
 
       <section>
-        <h2 className="mb-3 font-body text-xs uppercase tracking-[0.15em] text-text/40">
+        <h2 className="mb-4 font-body text-xs uppercase tracking-[0.2em] text-secondary">
           История
         </h2>
         {historyBookings.length === 0 ? (
-          <p className="font-body text-sm text-text/40">Пока пусто.</p>
+          <p className="font-body text-sm text-secondary">Здесь появятся завершённые и отменённые записи.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {historyBookings.map((booking) => (

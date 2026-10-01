@@ -24,7 +24,7 @@ export default function WorkCard({ id, imageUrl, title, index, onOpen }: WorkCar
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: (index % 6) * 0.06, ease: [0.16, 1, 0.3, 1] }}
       whileTap={{ scale: 0.97 }}
-      className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-surface"
+      className="group relative aspect-[3/4] overflow-hidden rounded-[1.6rem] border border-[#9b6577]/10 bg-surface shadow-[0_14px_36px_rgba(103,66,78,0.11)]"
     >
       {!failed ? (
         <>
@@ -35,7 +35,7 @@ export default function WorkCard({ id, imageUrl, title, index, onOpen }: WorkCar
             onError={() => setFailed(true)}
             className="h-full w-full object-cover transition-transform duration-500 group-active:scale-105"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-3 pt-8">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3e2930]/85 to-transparent p-4 pt-12">
             <p className="truncate text-left font-body text-xs" style={{ color: TEXT_COLORS.primary }}>
               {title}
             </p>

@@ -28,7 +28,7 @@ export default function ClientBookingCard({ booking, onCancel }: ClientBookingCa
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-white/10 bg-surface p-5"
+      className="rounded-[1.6rem] border border-[#9b6577]/15 bg-white/55 p-5 shadow-[0_12px_34px_rgba(103,66,78,0.07)]"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
@@ -45,20 +45,20 @@ export default function ClientBookingCard({ booking, onCancel }: ClientBookingCa
               ? 'border-accent bg-accent text-background'
               : booking.status === 'PENDING'
                 ? 'border-accent/50 bg-accent/10 text-accent'
-                : 'border-white/10 text-text/40'
+              : 'border-[#9b6577]/15 text-secondary'
           }`}
         >
           {STATUS_LABEL[booking.status]}
         </span>
       </div>
 
-      <div className="flex items-center justify-between border-t border-white/10 pt-3">
-        <span className="font-body text-sm text-text/60">Стоимость</span>
+      <div className="flex items-center justify-between border-t border-[#9b6577]/15 pt-3">
+        <span className="font-body text-sm text-secondary">Стоимость</span>
         <span className="font-heading text-lg text-accent">{booking.totalPrice} ₽</span>
       </div>
 
       {booking.clientComment && (
-        <p className="mt-3 rounded-xl bg-background/40 p-3 font-body text-xs text-text/60">
+        <p className="mt-3 rounded-xl bg-surface/60 p-3 font-body text-xs text-secondary">
           {booking.clientComment}
         </p>
       )}
@@ -68,7 +68,7 @@ export default function ClientBookingCard({ booking, onCancel }: ClientBookingCa
           type="button"
           whileTap={{ scale: 0.96 }}
           onClick={() => setConfirmOpen(true)}
-          className="mt-4 w-full rounded-full border border-white/15 px-4 py-3 font-body text-xs font-medium uppercase tracking-[0.1em] text-text/60"
+          className="mt-4 w-full rounded-full border border-[#9b6577]/20 px-4 py-3 font-body text-xs font-medium uppercase tracking-[0.1em] text-secondary"
         >
           Отменить запись
         </motion.button>

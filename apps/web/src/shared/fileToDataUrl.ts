@@ -1,6 +1,6 @@
 // Turns a picked file into a base64 data URL, which is what gets sent as
 // `imageBase64` to POST/PATCH /portfolio — the API decodes it and uploads the bytes
-// to the S3-compatible bucket (see apps/api/src/lib/parseImageDataUrl.ts), storing
+// to PostgreSQL (see apps/api/src/lib/parseImageDataUrl.ts), storing
 // only the resulting bucket URL. Keep this ceiling comfortably under the API's
 // MAX_UPLOAD_SIZE_MB so oversized files get a clear client-side error instead of a
 // 400 from the server after the whole file has already been read.

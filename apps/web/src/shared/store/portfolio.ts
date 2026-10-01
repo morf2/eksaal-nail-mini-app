@@ -34,7 +34,7 @@ function createLocalPortfolioId(): string {
 
 // Persisted to localStorage (key: eksaal-admin-portfolio) as an offline cache / fallback —
 // same pattern as useAdminBookingsStore in adminBookings.ts. The source of truth is
-// apps/api's /portfolio API (Postgres + S3-backed) — on module load this store immediately
+// apps/api's /portfolio API (Postgres-backed) — on module load this store immediately
 // tries to hydrate `items` from GET /portfolio, overwriting the localStorage-restored value
 // with the server's copy. If the API is unreachable, that hydration silently fails and
 // whatever persist() already restored keeps serving the app.

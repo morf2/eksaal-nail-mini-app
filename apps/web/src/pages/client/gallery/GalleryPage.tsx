@@ -43,12 +43,13 @@ export default function GalleryPage() {
   }
 
   return (
-    <div className="px-4 pb-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] lg:px-6">
-      <h1 className="mb-1 font-heading text-2xl" style={{ color: TEXT_COLORS.primary }}>
+    <div className="px-5 pb-8 pt-[calc(env(safe-area-inset-top)+2rem)] lg:px-8">
+      <p className="mb-3 font-body text-[10px] uppercase tracking-[0.28em] text-accent">EKSAAL collection</p>
+      <h1 className="mb-2 font-heading text-4xl leading-none" style={{ color: TEXT_COLORS.primary }}>
         Работы
       </h1>
-      <p className="mb-6 font-body text-sm" style={{ color: TEXT_COLORS.secondary }}>
-        Портфолио EKSAAL NAIL — выберите дизайн, который хотите повторить.
+      <p className="mb-8 max-w-md font-body text-sm font-light leading-relaxed" style={{ color: TEXT_COLORS.secondary }}>
+        Выберите работу как референс — мастер увидит её вместе с вашей заявкой.
       </p>
 
       {visibleItems.length === 0 ? (
@@ -56,7 +57,7 @@ export default function GalleryPage() {
           Работы скоро появятся здесь.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
           {visibleItems.map((item, index) => (
             <WorkCard
               key={item.id}

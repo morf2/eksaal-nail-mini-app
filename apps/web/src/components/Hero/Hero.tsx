@@ -34,7 +34,7 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative mx-4 mt-4 h-[78vh] max-h-[620px] overflow-hidden rounded-[2rem] bg-surface"
+      className="relative mx-3 mt-3 h-[76vh] min-h-[570px] max-h-[760px] overflow-hidden rounded-[2.3rem] bg-surface shadow-[0_24px_70px_rgba(111,67,79,0.18)] lg:mx-6"
     >
       {!videoFailed ? (
         <motion.video
@@ -67,19 +67,36 @@ export default function Hero() {
         />
       )}
 
-      <div className="absolute inset-0 bg-background/40" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
+      <div className="absolute inset-0 bg-[#5e3945]/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#f6e7e9] via-[#efd7dc]/30 to-white/10" />
 
-      <div className="relative flex h-full flex-col justify-end gap-6 p-8 pb-10">
+      <div className="relative flex h-full flex-col justify-between p-7 pb-9 sm:p-10">
+        <div className="flex items-start justify-between">
+          <div className="rounded-full border border-[#4b343b]/15 bg-white/55 px-4 py-2 font-body text-[10px] uppercase tracking-[0.28em] text-heading backdrop-blur-lg">
+            Nail studio · Barnaul
+          </div>
+          <span className="font-heading text-2xl text-heading">✦</span>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="font-heading text-[4.35rem] font-normal leading-[0.78] tracking-[-0.08em] text-heading sm:text-8xl">
+              eksaal
+            </p>
+            <p className="ml-2 mt-5 font-body text-xs uppercase tracking-[0.72em] text-heading">N A I L</p>
+          </motion.div>
+
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="font-heading text-4xl leading-tight text-heading"
+          className="max-w-sm font-heading text-3xl leading-[1.08] text-heading sm:text-5xl"
         >
-          Маникюр,
-          <br />
-          созданный для тебя
+          Маникюр как часть твоего образа
         </motion.h1>
 
         <motion.button
@@ -93,10 +110,11 @@ export default function Hero() {
           }}
           whileTap={{ scale: 0.96 }}
           onClick={() => navigate('/booking')}
-          className="w-fit rounded-full bg-accent px-9 py-3.5 font-body text-sm font-medium uppercase tracking-[0.15em] text-background shadow-[0_8px_24px_-8px_rgba(217,143,167,0.45)] transition-shadow"
+          className="w-full rounded-full bg-heading px-9 py-4 font-body text-xs font-medium uppercase tracking-[0.22em] text-white shadow-[0_14px_36px_rgba(53,35,41,0.24)] transition-shadow sm:w-fit"
         >
           Записаться
         </motion.button>
+        </div>
       </div>
     </section>
   )

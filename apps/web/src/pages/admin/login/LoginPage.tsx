@@ -35,43 +35,43 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-6">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-transparent px-6">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-xs"
       >
-        <div className="mb-8 flex flex-col items-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40">
+        <div className="mb-10 flex flex-col items-center gap-2">
+          <div className="mb-2 flex h-14 w-14 items-center justify-center rounded-full border border-[#9b6577]/20 bg-surface/60 shadow-sm">
             <Lock size={18} strokeWidth={1.5} className="text-accent" />
           </div>
-          <p className="font-heading text-xl text-heading">EKSAAL NAIL</p>
-          <p className="font-body text-xs uppercase tracking-[0.15em] text-text/40">
+          <p className="font-heading text-3xl tracking-[-0.05em] text-heading">eksaal</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.3em] text-secondary">
             Вход для мастера
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <div>
-            <p className="mb-2 font-body text-xs text-text/50">Логин</p>
+            <p className="mb-2 font-body text-xs text-secondary">Логин</p>
             <input
               type="text"
               value={login}
               onChange={(event) => setLogin(event.target.value)}
               autoComplete="username"
-              className="w-full rounded-2xl border border-white/10 bg-surface px-4 py-3 font-body text-sm text-text focus:border-accent focus:outline-none"
+              className="w-full rounded-2xl border border-[#9b6577]/15 bg-white/55 px-4 py-3.5 font-body text-sm text-text shadow-sm focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <p className="mb-2 font-body text-xs text-text/50">Пароль</p>
+            <p className="mb-2 font-body text-xs text-secondary">Пароль</p>
             <input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"
-              className="w-full rounded-2xl border border-white/10 bg-surface px-4 py-3 font-body text-sm text-text focus:border-accent focus:outline-none"
+              className="w-full rounded-2xl border border-[#9b6577]/15 bg-white/55 px-4 py-3.5 font-body text-sm text-text shadow-sm focus:border-accent focus:outline-none"
             />
           </div>
 
@@ -81,7 +81,7 @@ export default function LoginPage() {
             type="submit"
             disabled={isSubmitting}
             whileTap={{ scale: 0.97 }}
-            className="mt-3 w-full rounded-full bg-accent px-8 py-3.5 font-body text-sm font-medium uppercase tracking-[0.15em] text-background shadow-[0_8px_24px_-8px_rgba(217,143,167,0.45)] disabled:opacity-60"
+            className="mt-4 w-full rounded-full bg-heading px-8 py-4 font-body text-xs font-medium uppercase tracking-[0.2em] text-white shadow-[0_12px_30px_rgba(53,35,41,0.2)] disabled:opacity-60"
           >
             {isSubmitting ? 'Проверяем…' : 'Войти'}
           </motion.button>

@@ -15,14 +15,15 @@ export default function RootLayout() {
   }, [location.pathname])
 
   return (
-    <div className="min-h-dvh bg-background pb-24">
+    <div className="min-h-dvh bg-transparent pb-28">
       <AnimatePresence mode="popLayout">
         <motion.main
           key={location.pathname}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto w-full max-w-6xl"
         >
           <RouteErrorBoundary>
             <Outlet />

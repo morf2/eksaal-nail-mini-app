@@ -5,12 +5,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#111111',
-        surface: '#1A1A1A',
-        heading: '#F3D9DC',
-        text: '#FAF4F2',
-        secondary: '#A8A0A3',
-        accent: '#D98FA7',
+        background: '#F8F0F1',
+        surface: '#F1DDE1',
+        heading: '#2F292B',
+        text: '#3E3538',
+        secondary: '#8D777E',
+        accent: '#C96F8D',
       },
       fontFamily: {
         heading: ['"Bodoni Moda"', 'serif'],
