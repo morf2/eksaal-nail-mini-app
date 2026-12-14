@@ -1,59 +1,53 @@
-# EKSAAL NAIL — Telegram Mini App
+# EKSAAL NAIL · Telegram Mini App
 
-Telegram Mini App для записи клиентов на маникюр к мастеру EKSAAL NAIL.
+Прототип приложения для записи на маникюр: клиентский интерфейс, кабинет мастера, API и Telegram-бот.
 
-## Статус
+## Состав проекта
 
-Каркас проекта (scaffold). Бизнес-логика ещё не реализована.
+| Каталог | Назначение | Технологии |
+| --- | --- | --- |
+| `apps/web` | Выбор услуг и времени, создание записи, интерфейс мастера и портфолио | React, TypeScript, Vite, Tailwind CSS, Zustand |
+| `apps/api` | Записи, административные сессии, портфолио и уведомления | Node.js, Express, Prisma, PostgreSQL |
+| `apps/bot` | Команды бота и взаимодействие с API | Telegraf, TypeScript |
+| `packages/shared` | Общие типы, схемы и правила | TypeScript, Zod |
 
-## Стек
+## Текущее состояние
 
-- **apps/web** — React + TypeScript + Vite, Tailwind CSS, Framer Motion, `@telegram-apps/sdk`
-- **apps/api** — Node.js + TypeScript + Express, Prisma ORM (PostgreSQL)
-- **apps/bot** — Telegraf (Telegram-бот, webhook)
-- **packages/shared** — общие типы и zod-схемы между web/api/bot
+В репозитории уже есть бизнес-логика записи, административная авторизация, миграции БД, работа с фотографиями и Telegram-уведомления. Это больше, чем начальный каркас.
 
-## Структура проекта
+Версия требует доработки серверных границ доступа, доверия к входным данным и подтверждения сохранения записи. Её нельзя считать готовой к работе с реальными клиентскими данными. Для демонстрации следует использовать отдельное окружение с синтетическими записями и без подключения к рабочему API.
 
-```
-eksaal.nail/
-├── apps/
-│   ├── web/      # Mini App (клиент + админка)
-│   ├── api/      # Backend REST API
-│   └── bot/      # Telegram-бот
-├── packages/
-│   └── shared/   # общие типы/схемы
-```
-
-## Дизайн
-
-Luxury beauty стиль: графитовый фон, пыльно-розовая палитра, типографика Bodoni Moda / Jost.
-Цветовые токены заданы в `apps/web/tailwind.config.ts`.
-
-## Установка
+## Подготовка локального окружения
 
 ```bash
-npm install
+npm ci
 ```
 
-## Запуск в режиме разработки
+Скопировать примеры окружения для `apps/web`, `apps/api` и `apps/bot` в локальные `.env`. Настроить локальную PostgreSQL, собственные параметры административного доступа и, при необходимости, отдельного тестового бота. Не коммитить заполненные env-файлы.
 
-Каждое приложение запускается отдельно:
+В `apps/web/.env` явно задать `VITE_API_URL` локального API. Перед любым запуском проверить адрес API: текущие исходники содержат fallback на рабочий домен.
+
+Сгенерировать Prisma Client и применить миграции к подготовленной локальной БД:
 
 ```bash
-npm run dev:web   # Mini App на Vite dev server
-npm run dev:api   # Backend API
-npm run dev:bot   # Telegram-бот
+npm run prisma:generate --workspace apps/api
+npm run prisma:migrate --workspace apps/api
 ```
 
-## Переменные окружения
+## Разработка
 
-Скопируйте `.env.example` в `.env` в каждом приложении, где он есть:
+Запустить нужные приложения в отдельных терминалах:
 
-- `apps/web/.env.example`
-- `apps/api/.env.example`
-- `apps/bot/.env.example`
+```bash
+npm run dev:web
+npm run dev:api
+npm run dev:bot
+```
 
-## База данных
+## Сборка
 
-Схема Prisma находится в `apps/api/prisma/schema.prisma`. Модели данных будут добавлены на следующем этапе разработки.
+```bash
+npm run build
+```
+
+Автоматические тесты критических сценариев и CI пока не добавлены. Успешная сборка не заменяет проверку доступа к данным и бизнес-правил записи.
